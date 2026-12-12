@@ -1,0 +1,36 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <queries>
+        <package android:name="dev.muse.practice"/>
+        <package android:name="com.hpbr.bosszhipin"/>
+        <package android:name="com.shixiseng.activity"/>
+        <package android:name="com.taou.maimai"/>
+        <package android:name="com.taobao.taobao"/>
+        <package android:name="com.sankuai.meituan"/>
+        <package android:name="com.xingin.xhs"/>
+        <package android:name="com.google.android.keep"/>
+        <package android:name="com.miui.notes"/>
+    </queries>
+    <application android:label="Muse 手机助手" android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network" android:icon="@drawable/hand">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".Link" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-started visible connection to personal Muse relay with immediate disconnect action"/>
+        </service>
+        <service android:name=".Hand" android:label="Muse · 单次任务执行"
+            android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/service"/>
+        </service>
+    </application>
+</manifest>

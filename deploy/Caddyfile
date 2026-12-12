@@ -1,0 +1,9 @@
+{$MUSE_PHONE_DOMAIN} {
+    @phone path /phone/pair /phone/ws
+    handle @phone {
+        reverse_proxy 127.0.0.1:8765
+    }
+    handle {
+        respond 404
+    }
+}

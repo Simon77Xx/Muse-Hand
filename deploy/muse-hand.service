@@ -1,0 +1,17 @@
+[Unit]
+Description=Muse Android personal relay
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/muse-hand
+ExecStart=%h/muse-hand/.venv/bin/python relay-server/relay.py
+EnvironmentFile=-%h/.config/muse-hand.env
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
